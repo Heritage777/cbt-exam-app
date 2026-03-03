@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>cbt-dashboard-page</title>
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+     <div class="previewBox">
+    <h1 class="result"></h1>
+    <div class="output" id="output">
+        <button onclick="window.print()" class="printButton" id="printButton">Download as PDF</button>
+     </div>
+    <div class="questionDiv" id="questionDiv"></div>
+    <button onclick="nextQuestion()" id="nextButton" class="nextButton">Next</button>
+
+    <div class="buttons" id="buttons"></div>
+    </div>
+
+    <div class="guidelines">
+    <div class="land1">
+        <h1>Heritage CBT Mock Exam</h1>
+        <ul>
+            <li>Read all questions carefully before answering</li>
+            <li>You can only attempt a question ONCE</li>
+            <li>Clicking on 'Next' automatically submits that question</li>
+            <li>The red buttons indicate questions already answered</li>
+            <li>A question closes automatically when the timer runs out</li>
+            <li>Do not refresh or close your browser during the aptitude</li>
+            <li>Unanswered questions will be marked as incorrect</li>
+            </ul>
+    </div>
+    <div class="land2">
+    <div class="land2up">
+        <svg xmlns="http://www.w3.org/2000/svg" height="40px" viewBox="0 -960 960 960" width="40px" fill="aqua"><path d="M450-426h60v-214h-60v214Zm29.98 106q14.02 0 23.52-9.48t9.5-23.5q0-14.02-9.48-23.52t-23.5-9.5q-14.02 0-23.52 9.48t-9.5 23.5q0 14.02 9.48 23.52t23.5 9.5ZM160-200v-60h80v-304q0-84 49.5-150.5T420-798v-22q0-25 17.5-42.5T480-880q25 0 42.5 17.5T540-820v22q81 17 130.5 83.5T720-564v304h80v60H160Zm320-302Zm0 422q-33 0-56.5-23.5T400-160h160q0 33-23.5 56.5T480-80ZM300-260h360v-304q0-75-52.5-127.5T480-744q-75 0-127.5 52.5T300-564v304Z"/></svg>
+    <h5>Important Notice</h5>
+    </div>
+    <ul>
+        <li>Ensure you have a stable internet connection</li>
+        <li>Do not minimize or close your browser</li>
+        <li>Stay focused and avoid any distractions</li>
+    </ul>
+    <div class="land2down">
+        <input type="checkbox" name="" id="acknowledgement">
+        <label for="">I have read and understood the instructions</label>
+    </div>
+    </div>
+        
+    <div class="land3">
+        <h4>Candidate: <span id="nameOfUser"></span></h4>
+        <h4>Total Questions: 20</h4>
+        <h4>Time Per Question: 15s</h4>
+        <button onclick="startTest()">Start Test</button>
+    </div>
+        <button class="secondLogout" onclick="logout()">logout</button>
+
+    </div> 
+
+</body>
+</html>
+<script src="dashboard.js"></script>

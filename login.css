@@ -1,0 +1,224 @@
+*{margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, Helvetica, sans-serif;}
+body{
+    background-color: black;
+    /* background: linear-gradient(to right, #693fc7, black); */
+    padding: 50px 0;
+    width: 100%;
+    height: 100vh;
+}
+main{
+    background-color: #1a1923;
+    padding: 15px;
+    width: 38%;
+    height: 80vh;
+    border-radius: 50%;
+    border: solid 1px #7349d3;
+    position: relative;
+    margin: auto;
+    display: flex; justify-content: center; align-items: center; flex-direction: column; gap: 15px;
+}
+main::before{
+    content: '';
+    background-color: #7349d3;
+    position: absolute;
+    display: block;
+    height: 100%;
+    width: 100%;
+    border-radius: 50%;
+    z-index: -1;
+    animation: 2s moon linear infinite alternate;
+}
+    @keyframes moon {
+        0%{
+            transform: translateX(60px) scale(0.9);
+            box-shadow: none;
+
+        }
+        50%{
+            transform: translate(0px, 0px) scale(1.02);
+            box-shadow: 0 0 10px #7349d3, 0 0 80px 2px #7349d3;
+        }
+        100%{
+            transform: translateX(-60px) scale(0.9);
+            box-shadow: none;
+        }
+}
+
+.content{
+    width: 80%;
+    height: 80%;
+    padding: 20px;
+    /* background-color: red; */
+    /* border: solid 1px rgb(127, 101, 101);
+    border-left: none;
+    border-right: none;
+    border-bottom: none; */
+    display: flex; align-items: center; justify-content: space-between; flex-direction: column;
+    overflow: hidden;
+    position: relative;
+}
+.content input{
+    width: 100%;
+    height: 20%;
+    padding: 10px;
+    outline: none;
+    border: none;
+    color: #ffffff;
+    background-color: #000000;
+    border-radius: 15px;
+    border: none;
+}
+.content input::placeholder{
+    font-size: 12px;
+    font-weight: 500;
+    color: #bfbfbf;
+}
+.input{
+    width: 100%;
+    height: 40%;
+    padding: 10px 0;
+    /* background-color: black; */
+    /* background-color: red; */
+    border-radius: 10px;
+    display: flex; justify-content: flex-start; gap: 10px; align-items: center; flex-wrap: wrap;
+    position: relative;
+}
+.upperInput{
+    width: 100%;
+    height: 62%;
+    background-color: black;
+    border-radius: 10px;
+}
+.input input{
+    width: 80%;
+    height: 100%;
+    /* background-color: gray; */
+    border-radius: 10px;
+    outline: none;
+    color: #ffffff;
+    border: none;
+}
+.showPassword{
+    width: 15%;
+    height: 60%;
+    border-radius: 5px;
+    border: none;
+    background: transparent;
+    color: white;
+    font-size: 12px;
+    font-weight: 600;
+}
+.showPassword:hover{
+    cursor: pointer;
+    transform: scale(0.9);
+    transition: ease 1s;
+    /* background: linear-gradient(to right, #9350ff, red); */
+}
+.bottom{
+    width: 100%;
+    height: 28%;
+    /* background-color: blue; */
+    padding: 0 10px;
+    display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 10px;
+    /* border: solid 1px rgb(167, 149, 149);
+    border-left: none;
+    border-right: none;
+    border-top: none; */
+}
+.bottom p{
+    font-size: 12px;
+    font-weight: 500;
+    color: #9350ff;
+    border-radius: 10px;
+}
+.bottom p:hover{
+    color: lime;
+    cursor: pointer;
+}
+.bottom button{
+    width: 100%;
+    height: 60%;
+    background-color: #9350ff;
+    background: linear-gradient(to right, red, #9350ff);
+    border: none;
+    border-radius: 10px;
+}
+.bottom button:hover{
+    background: #9350ff;
+     background: linear-gradient(to right, #9350ff, red);
+    cursor: pointer;
+}
+.bottom button{
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    color: white;
+}
+.signup{
+    width: 100%;
+    height: 20%;
+    /* background-color: aqua; */
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+}
+.signup p{
+    font-size: 12px;
+    font-weight: 500;
+    color: #9669ff;
+}
+.signup span{
+    font-size: 12px;
+    font-weight: 500;
+    color: #9669ff;
+    text-decoration: none;
+}
+.signup span:hover{
+    color: lime;
+    cursor: pointer;
+}
+
+
+
+
+
+h4{
+    font-size: 20px;
+    font-weight: 600;
+    color: white;
+    display: inline-block;
+    white-space: nowrap;   /* Prevent line break */
+
+    animation: slideColor 4s linear infinite;
+}
+@keyframes slideColor {
+
+    0%{
+        transform: translateX(100%);
+        color: white;
+    }
+
+    25%{
+        color: lime;
+    }
+
+    50%{
+        color: rgb(247, 0, 255);
+    }
+
+    75%{
+        color: rgb(255, 238, 0);
+    }
+
+    100%{
+        transform: translateX(-100%);
+        color: white;
+    }
+}
+.signupButton{
+    background-color: transparent;
+    border: none;
+}
+.caution{
+    font-size: 12px;
+    font-weight: 500;
+    color: lime;
+}
