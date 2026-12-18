@@ -1,340 +1,343 @@
-let isLoggedIn = localStorage.getItem("isLoggedIn")
-let savedPreview = localStorage.getItem(`userPreview_${localStorage.getItem("loggedInUser")}`);
+const loggedInEmail = localStorage.getItem("loggedInEmail");
+const userDatabase = JSON.parse(localStorage.getItem("userArray") || "[]");
+const authenticatedUser = userDatabase.find(user => user.userEmail === loggedInEmail);
 
-if (isLoggedIn !== "true" && !savedPreview) {
-    window.location.href = "login.html"
-}
-    window.addEventListener("load", function () {
-    let currentUser = localStorage.getItem("loggedInUser")
-    let savedPreview = localStorage.getItem(`userPreview_${currentUser}`)
+if (localStorage.getItem("isLoggedIn") !== "true" || !authenticatedUser) {
+    localStorage.removeItem("isLoggedIn");
+    localStorage.removeItem("loggedInEmail");
+    localStorage.removeItem("loggedInUser");
+    window.location.replace("login.html");
+} else {
+    let timerInterval;
+    let correctCount = 0;
+    let wrongCount = 0;
+    let index = 0;
+    let examStarted = false;
+    let pickedAnswersArray = [];
 
-    if (savedPreview) {
-        clearInterval(timerInterval);
-
-        document.querySelector('.guidelines').style.display = 'none'
-        document.getElementById('questionDiv').style.display = 'none'
-
-        output.style.display = 'block';
-        output.innerHTML = savedPreview;
-    }
-
-});
-    let number = document.getElementById('number')
-    let option1 = document.getElementById('option1')
-    let option2 = document.getElementById('option2')
-    let option3 = document.getElementById('option3')
-    let option4 = document.getElementById('option4')
-    let questionDiv = document.getElementById('questionDiv')
-    let questionToAnswer = document.getElementById('questionToAnswer')
-    let numberButton = document.getElementById('numberButton')
-    let buttons = document.getElementById('buttons')
-    let result = document.getElementById('result')
-    let output = document.getElementById('output')
-    let previewBox = document.querySelector('.previewBox')
-    let printButton = document.getElementById('printButton')
-    let nameOfUser = document.getElementById('nameOfUser')
+    let questionDiv = document.getElementById("questionDiv");
+    let buttons = document.getElementById("buttons");
+    let output = document.getElementById("output");
+    let nextButton = document.querySelector(".nextButton");
+    let nameOfUser = document.getElementById("nameOfUser");
     let storedName = localStorage.getItem("loggedInUser");
-    if (storedName) {
+
+    if (storedName && nameOfUser) {
         nameOfUser.textContent = storedName;
     }
-    output.style.display = 'none'
-        let timerInterval
 
-    let correctCount = 0
-    let wrongCount = 0    
-    
+    if (output) {
+        output.style.display = "none";
+    }
+
     const questionsArray = [
-    {
-    question: 'Which company developed JavaScript?',
-    options: ['Microsoft', 'Netscape', 'Sun Microsystems', 'Oracle'],
-    correctAnswerIndex: 1
-},
-{
-    question: 'What does HTML stand for?',
-    options: ['Hyper Text Markup Language', 'High Transfer Machine Language', 'Hyperlink Text Management Language', 'Home Tool Markup Language'],
-    correctAnswerIndex: 0
-},
-{
-    question: 'Which planet is known as the Red Planet?',
-    options: ['Venus', 'Mars', 'Jupiter', 'Saturn'],
-    correctAnswerIndex: 1
-},
-{
-    question: 'Which symbol is used for single-line comments in JavaScript?',
-    options: ['<!-- -->', '#', '//', '/* */'],
-    correctAnswerIndex: 2
-},
-{
-    question: 'What will typeof null return in JavaScript?',
-    options: ['null', 'undefined', 'object', 'number'],
-    correctAnswerIndex: 2
-},
-{
-    question: 'Which method converts JSON to a JavaScript object?',
-    options: ['JSON.parse()', 'JSON.stringify()', 'JSON.convert()', 'JSON.toObject()'],
-    correctAnswerIndex: 0
-},
-{
-    question: 'Which continent is the largest by land area?',
-    options: ['Africa', 'Europe', 'Asia', 'North America'],
-    correctAnswerIndex: 2
-},
-{
-    question: 'Which keyword declares a block-scoped variable in JavaScript?',
-    options: ['var', 'let', 'const', 'both let and const'],
-    correctAnswerIndex: 3
-},
-{
-    question: 'What is the result of 2 + "2" in JavaScript?',
-    options: ['4', '22', 'NaN', 'undefined'],
-    correctAnswerIndex: 1
-},
-{
-    question: 'Which array method adds an element to the end of an array?',
-    options: ['push()', 'pop()', 'shift()', 'unshift()'],
-    correctAnswerIndex: 0
-},
-{
-    question: 'Who painted the Mona Lisa?',
-    options: ['Pablo Picasso', 'Leonardo da Vinci', 'Vincent van Gogh', 'Michelangelo'],
-    correctAnswerIndex: 1
-},
-{
-    question: 'Which operator checks both value and type equality in JavaScript?',
-    options: ['==', '=', '!=', '==='],
-    correctAnswerIndex: 3
-},
-{
-    question: 'What does DOM stand for?',
-    options: ['Document Object Model', 'Data Object Management', 'Digital Ordinance Model', 'Desktop Oriented Mode'],
-    correctAnswerIndex: 0
-},
-{
-    question: 'Which function is used to delay execution in JavaScript?',
-    options: ['setInterval()', 'delay()', 'setTimeout()', 'wait()'],
-    correctAnswerIndex: 2
-},
-{
-    question: 'What is the capital of Canada?',
-    options: ['Toronto', 'Ottawa', 'Vancouver', 'Montreal'],
-    correctAnswerIndex: 1
-},
-{
-    question: 'Which JavaScript method removes the last element from an array?',
-    options: ['shift()', 'pop()', 'slice()', 'splice()'],
-    correctAnswerIndex: 1
-},
-{
-    question: 'Which data type is NOT primitive in JavaScript?',
-    options: ['string', 'number', 'boolean', 'object'],
-    correctAnswerIndex: 3
-},
-{
-    question: 'What is the output of Boolean(0) in JavaScript?',
-    options: ['true', 'false', 'undefined', 'NaN'],
-    correctAnswerIndex: 1
-},
-{
-    question: 'Which company developed the React library?',
-    options: ['Google', 'Microsoft', 'Facebook', 'Twitter'],
-    correctAnswerIndex: 2
-},
-{
-    question: 'Which method joins array elements into a string?',
-    options: ['join()', 'concat()', 'combine()', 'merge()'],
-    correctAnswerIndex: 0
-}
-    ]
-
-    let index = 0
-    function nextQuestion() {
-       checkAnswer();
-    
-    let allButtons = document.querySelectorAll('.numberButton');
-    if (allButtons[index]) {
-        allButtons[index].style.backgroundColor = 'red';
-        allButtons[index].style.color = 'white';
-    }
-
-    if (index < questionsArray.length - 1) {
-        index++;
-        displayQuestion();
-    } else {
-        clearInterval(timerInterval);
-        if(confirm("You have reached the end. Submit your exam?")) {
-            displayResult();
+        {
+            question: "Which company developed JavaScript?",
+            options: ["Microsoft", "Netscape", "Sun Microsystems", "Oracle"],
+            correctAnswerIndex: 1
+        },
+        {
+            question: "What does HTML stand for?",
+            options: ["Hyper Text Markup Language", "High Transfer Machine Language", "Hyperlink Text Management Language", "Home Tool Markup Language"],
+            correctAnswerIndex: 0
+        },
+        {
+            question: "Which planet is known as the Red Planet?",
+            options: ["Venus", "Mars", "Jupiter", "Saturn"],
+            correctAnswerIndex: 1
+        },
+        {
+            question: "Which symbol is used for single-line comments in JavaScript?",
+            options: ["<!-- -->", "#", "//", "/* */"],
+            correctAnswerIndex: 2
+        },
+        {
+            question: "What will typeof null return in JavaScript?",
+            options: ["null", "undefined", "object", "number"],
+            correctAnswerIndex: 2
+        },
+        {
+            question: "Which method converts JSON to a JavaScript object?",
+            options: ["JSON.parse()", "JSON.stringify()", "JSON.convert()", "JSON.toObject()"],
+            correctAnswerIndex: 0
+        },
+        {
+            question: "Which continent is the largest by land area?",
+            options: ["Africa", "Europe", "Asia", "North America"],
+            correctAnswerIndex: 2
+        },
+        {
+            question: "Which keyword declares a block-scoped variable in JavaScript?",
+            options: ["var", "let", "const", "both let and const"],
+            correctAnswerIndex: 3
+        },
+        {
+            question: "What is the result of 2 + \"2\" in JavaScript?",
+            options: ["4", "22", "NaN", "undefined"],
+            correctAnswerIndex: 1
+        },
+        {
+            question: "Which array method adds an element to the end of an array?",
+            options: ["push()", "pop()", "shift()", "unshift()"],
+            correctAnswerIndex: 0
+        },
+        {
+            question: "Who painted the Mona Lisa?",
+            options: ["Pablo Picasso", "Leonardo da Vinci", "Vincent van Gogh", "Michelangelo"],
+            correctAnswerIndex: 1
+        },
+        {
+            question: "Which operator checks both value and type equality in JavaScript?",
+            options: ["==", "=", "!=", "==="],
+            correctAnswerIndex: 3
+        },
+        {
+            question: "What does DOM stand for?",
+            options: ["Document Object Model", "Data Object Management", "Digital Ordinance Model", "Desktop Oriented Mode"],
+            correctAnswerIndex: 0
+        },
+        {
+            question: "Which function is used to delay execution in JavaScript?",
+            options: ["setInterval()", "delay()", "setTimeout()", "wait()"],
+            correctAnswerIndex: 2
+        },
+        {
+            question: "What is the capital of Canada?",
+            options: ["Toronto", "Ottawa", "Vancouver", "Montreal"],
+            correctAnswerIndex: 1
+        },
+        {
+            question: "Which JavaScript method removes the last element from an array?",
+            options: ["shift()", "pop()", "slice()", "splice()"],
+            correctAnswerIndex: 1
+        },
+        {
+            question: "Which data type is NOT primitive in JavaScript?",
+            options: ["string", "number", "boolean", "object"],
+            correctAnswerIndex: 3
+        },
+        {
+            question: "What is the output of Boolean(0) in JavaScript?",
+            options: ["true", "false", "undefined", "NaN"],
+            correctAnswerIndex: 1
+        },
+        {
+            question: "Which company developed the React library?",
+            options: ["Google", "Microsoft", "Facebook", "Twitter"],
+            correctAnswerIndex: 2
+        },
+        {
+            question: "Which method joins array elements into a string?",
+            options: ["join()", "concat()", "combine()", "merge()"],
+            correctAnswerIndex: 0
         }
-    }
-        }
+    ];
 
-    function displayQuestion() {
-        questionDiv.innerHTML = `
-        <h1 id="timer" class="timer"></h1>
-        <h2 id="number" class="number">Question ${index + 1}</h2>
-        <h3 id="questionToAnswer" class="questionToAnswer">${questionsArray[index].question}</h3>
-        <div class="answerDiv">
-        <input type="radio" name="answer" class="answer" value="0">
-        <label id="option1">${questionsArray[index].options[0]}</label>
-        </div>
-        <div class="answerDiv">
-        <input type="radio" name="answer" class="answer" value="1">
-        <label id="option2">${questionsArray[index].options[1]}</label>
-        </div>
-        <div class="answerDiv">
-        <input type="radio" name="answer" class="answer" value="2">
-        <label id="option3">${questionsArray[index].options[2]}</label>
-        </div>
-        <div class="answerDiv">
-        <input type="radio" name="answer" class="answer" value="3">
-        <label id="option4">${questionsArray[index].options[3]}</label>
-        `
-        console.log(`You are on Question ${index + 1}`)
-        startTimer()
+    function setExamVisibility(isVisible) {
+        const displayValue = isVisible ? "" : "none";
+        if (questionDiv) questionDiv.style.display = isVisible ? "block" : "none";
+        if (nextButton) nextButton.style.display = displayValue;
+        if (buttons) buttons.style.display = displayValue;
     }
-   
-        displayQuestion()
+
+    setExamVisibility(false);
+
+    if (buttons) {
+        questionsArray.forEach((_, i) => {
+            buttons.innerHTML += `<button type="button" class="numberButton">${i + 1}</button>`;
+        });
+    }
+
+    window.addEventListener("load", function () {
+        const currentUser = localStorage.getItem("loggedInUser");
+        const savedPreview = localStorage.getItem(`userPreview_${currentUser}`);
+
+        if (savedPreview && output) {
+            clearInterval(timerInterval);
+            const guidelines = document.querySelector(".guidelines");
+            if (guidelines) guidelines.style.display = "none";
+            setExamVisibility(false);
+
+            output.style.display = "block";
+            output.innerHTML = savedPreview;
+        }
+    });
 
     function startTimer() {
-        clearInterval(timerInterval)
-        let timeLeft = 15;
-        let timer = document.getElementById('timer');
-        timer.innerHTML = `${timeLeft} seconds left`;
-        timerInterval = setInterval(() => {
-        timeLeft--;
-        timer.innerHTML = `${timeLeft} seconds left`;
-        if (timeLeft <= 5) {
-            timer.style.color = "red";      
-        } else {
-            timer.style.color = "yellow";
-        }
-        if (timeLeft === 0) {
         clearInterval(timerInterval);
-        let allButtons = document.querySelectorAll('.numberButton');
-        allButtons[index].style.backgroundColor = 'red';
-       if (index < questionsArray.length -1) {
-        nextQuestion();
-    } else {
-        checkAnswer()
-        displayResult();
-    }
-        }
+        let timeLeft = 15;
+        const timer = document.getElementById("timer");
+        if (!timer) return;
 
+        timer.textContent = `${timeLeft} seconds left`;
+        timer.style.color = "yellow";
+
+        timerInterval = setInterval(() => {
+            timeLeft--;
+            timer.textContent = `${timeLeft} seconds left`;
+            timer.style.color = timeLeft <= 5 ? "red" : "yellow";
+
+            if (timeLeft <= 0) {
+                clearInterval(timerInterval);
+                const allButtons = document.querySelectorAll(".numberButton");
+                if (allButtons[index]) {
+                    allButtons[index].style.backgroundColor = "red";
+                    allButtons[index].style.color = "white";
+                }
+
+                if (index < questionsArray.length - 1) {
+                    nextQuestion();
+                } else {
+                    checkAnswer();
+                    displayResult();
+                }
+            }
         }, 1000);
     }
 
-       let buttonArray = questionsArray.forEach((questionObject, index)=>{
-        buttons.innerHTML += `<button class="numberButton">${index + 1}</button>`
+    function displayQuestion() {
+        if (!questionDiv) return;
 
-    }) 
+        questionDiv.innerHTML = `
+            <h1 id="timer" class="timer"></h1>
+            <h2 id="number" class="number">Question ${index + 1}</h2>
+            <h3 id="questionToAnswer" class="questionToAnswer">${questionsArray[index].question}</h3>
+            <div class="answerDiv">
+                <input type="radio" name="answer" class="answer" value="0">
+                <label id="option1">${questionsArray[index].options[0]}</label>
+            </div>
+            <div class="answerDiv">
+                <input type="radio" name="answer" class="answer" value="1">
+                <label id="option2">${questionsArray[index].options[1]}</label>
+            </div>
+            <div class="answerDiv">
+                <input type="radio" name="answer" class="answer" value="2">
+                <label id="option3">${questionsArray[index].options[2]}</label>
+            </div>
+            <div class="answerDiv">
+                <input type="radio" name="answer" class="answer" value="3">
+                <label id="option4">${questionsArray[index].options[3]}</label>
+            </div>
+        `;
+        startTimer();
+    }
 
-        let pickedAnswersArray = []
     function checkAnswer() {
-        let selectedAnswer = document.querySelector('input[name="answer"]:checked')
+        const selectedAnswer = document.querySelector('input[name="answer"]:checked');
         if (!selectedAnswer) {
-            pickedAnswersArray[index] = "void"
-            console.log(pickedAnswersArray);
+            pickedAnswersArray[index] = "void";
+            wrongCount++;
+            return;
+        }
 
-            console.log("Picked Answers:", pickedAnswersArray)
-            wrongCount++
-            console.log(`wrongCount: ${wrongCount}`)
-            return
-            }
-        let userAnswer = +selectedAnswer.value
-        let correctAnswer = questionsArray[index].correctAnswerIndex
-        console.log(correctAnswer);
-
-
-        
-        let labelText = selectedAnswer.nextElementSibling.textContent;
-        pickedAnswersArray.push(labelText);
-        console.log(pickedAnswersArray);
-        
-        
-
-
+        const userAnswer = +selectedAnswer.value;
+        const correctAnswer = questionsArray[index].correctAnswerIndex;
+        const labelText = selectedAnswer.nextElementSibling ? selectedAnswer.nextElementSibling.textContent : "void";
+        pickedAnswersArray[index] = labelText;
 
         if (userAnswer === correctAnswer) {
-        correctCount++
-        console.log(`correctCount: ${correctCount}`);
-        
+            correctCount++;
         } else {
-        wrongCount++
-        console.log(`wrongCount: ${wrongCount}`);
+            wrongCount++;
         }
     }
-    
+
+    window.nextQuestion = function nextQuestion() {
+        if (!examStarted) return;
+
+        checkAnswer();
+
+        const allButtons = document.querySelectorAll(".numberButton");
+        if (allButtons[index]) {
+            allButtons[index].style.backgroundColor = "red";
+            allButtons[index].style.color = "white";
+        }
+
+        if (index < questionsArray.length - 1) {
+            index++;
+            displayQuestion();
+        } else {
+            clearInterval(timerInterval);
+            if (confirm("You have reached the end. Submit your exam?")) {
+                displayResult();
+            }
+        }
+    };
+
     function displayResult() {
+        if (!output) return;
 
-    output.innerHTML = `
-    <span class="outputHeader1">Official Transcript</span> <button onclick="window.print()" class="printButton" id="printButton">Download as PDF</button><button onclick="logout()" class="logoutButton">logout</button>
-    <p class="outputHeader2">Name: ${storedName}</p>
-    <p class="outputHeader2">Correct Answers: ${correctCount}</p>
-    <p class="outputHeader2">Total Questions: ${correctCount + wrongCount}</p>
-    <p class="outputHeader2">Percentage Remark: ${(correctCount / (correctCount + wrongCount)) * 100}%</p><br>
-    `
-    ;
+        clearInterval(timerInterval);
+        setExamVisibility(false);
 
-    for (let i = 0; i < questionsArray.length; i++) {
-        let correctAnswer = questionsArray[i].options[questionsArray[i].correctAnswerIndex]
-        let userAnswer = pickedAnswersArray[i] ?? "void"
-        let color = userAnswer === correctAnswer ? "aqua" : "red"
+        const total = correctCount + wrongCount;
+        const percentage = total > 0 ? (correctCount / total) * 100 : 0;
 
-        output.innerHTML += `
-
-        <div class="previewBox">
-            <h2 class="resultHeader">Question ${i + 1}</h2>
-            <h3>${questionsArray[i].question}</h3>
-
-            <div class="answerDiv">
-                <input type="radio" disabled>
-                <label>${questionsArray[i].options[0]}</label>
-            </div>
-
-            <div class="answerDiv">
-                <input type="radio" disabled>
-                <label>${questionsArray[i].options[1]}</label>
-            </div>
-
-            <div class="answerDiv">
-                <input type="radio" disabled>
-                <label>${questionsArray[i].options[2]}</label>
-            </div>
-
-            <div class="answerDiv">
-                <input type="radio" disabled>
-                <label>${questionsArray[i].options[3]}</label>
-            </div>
-            <p style="color: ${color}">You picked: ${userAnswer}</p>
-            <p style="color: aqua">Correct Answer: ${correctAnswer}</p>
-        </div><br>
+        output.innerHTML = `
+            <span class="outputHeader1">Official Transcript</span>
+            <button type="button" onclick="window.print()" class="printButton" id="printButton">Download as PDF</button>
+            <button type="button" onclick="logout()" class="logoutButton">logout</button>
+            <p class="outputHeader2">Name: ${storedName}</p>
+            <p class="outputHeader2">Correct Answers: ${correctCount}</p>
+            <p class="outputHeader2">Total Questions: ${total}</p>
+            <p class="outputHeader2">Percentage Remark: ${percentage}%</p><br>
         `;
 
+        for (let i = 0; i < questionsArray.length; i++) {
+            const correctAnswer = questionsArray[i].options[questionsArray[i].correctAnswerIndex];
+            const userAnswer = pickedAnswersArray[i] ?? "void";
+            const color = userAnswer === correctAnswer ? "aqua" : "red";
+
+            output.innerHTML += `
+                <div class="previewBox">
+                    <h2 class="resultHeader">Question ${i + 1}</h2>
+                    <h3>${questionsArray[i].question}</h3>
+                    <div class="answerDiv"><input type="radio" disabled><label>${questionsArray[i].options[0]}</label></div>
+                    <div class="answerDiv"><input type="radio" disabled><label>${questionsArray[i].options[1]}</label></div>
+                    <div class="answerDiv"><input type="radio" disabled><label>${questionsArray[i].options[2]}</label></div>
+                    <div class="answerDiv"><input type="radio" disabled><label>${questionsArray[i].options[3]}</label></div>
+                    <p style="color: ${color}">You picked: ${userAnswer}</p>
+                    <p style="color: aqua">Correct Answer: ${correctAnswer}</p>
+                </div><br>
+            `;
+        }
+
+        localStorage.setItem(`userPreview_${storedName}`, output.innerHTML);
+        output.style.display = "block";
     }
-    localStorage.setItem(`userPreview_${storedName}`, output.innerHTML)
-    output.style.display = 'block'
-    }
-    console.log(pickedAnswersArray);
-    
-    let examStarted = false
-   function startTest() {
-    localStorage.removeItem(`userPreview_${storedName}`);
-    let acknowledgement = document.getElementById('acknowledgement');
-    if (!acknowledgement.checked) {
-        alert('Acknowledge the instructions')
-        return;
-    }
-    alert(`Best of luck, ${storedName}`)
-    document.querySelector('.guidelines').style.display = 'none'
-    document.getElementById('questionDiv').style.display = 'block'
-    examStarted = true;
-    displayQuestion();
-    startTimer();
+
+    window.startTest = function startTest() {
+        const acknowledgement = document.getElementById("acknowledgement");
+        if (!acknowledgement || !acknowledgement.checked) {
+            alert("Acknowledge the instructions");
+            return;
+        }
+
+        localStorage.removeItem(`userPreview_${storedName}`);
+        correctCount = 0;
+        wrongCount = 0;
+        index = 0;
+        pickedAnswersArray = [];
+        examStarted = true;
+
+        alert(`Best of luck, ${storedName}`);
+
+        const guidelines = document.querySelector(".guidelines");
+        if (guidelines) guidelines.style.display = "none";
+
+        setExamVisibility(true);
+        displayQuestion();
+    };
+
+    window.logout = function logout() {
+        if (!confirm("Are you sure you want to log out?")) {
+            return;
+        }
+
+        clearInterval(timerInterval);
+        localStorage.removeItem("isLoggedIn");
+        localStorage.removeItem("loggedInEmail");
+        localStorage.removeItem("loggedInUser");
+        window.location.replace("login.html");
+    };
 }
-function logout() {
-    let confirmation = confirm(alert('Are you sure?'))
-    if (confirmation) {
-        window.location.href = 'login.html'
-    }
-}
-    
-    

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CBT signup</title>
+    <link rel="stylesheet" href="signup.css">
+</head>
+<body>
+<main>
+    <h4>Signup</h4>
+    <div class="content">
+        <input type="text" id="nameOfUser" placeholder="Enter first &amp; last name..." autocomplete="name">
+        <input type="email" id="email" placeholder="Input email..." autocomplete="email">
+        <div class="input">
+            <div class="upperInput1">
+                <input type="password" placeholder="Password..." id="password" autocomplete="new-password" oninput="passwordCaution()">
+                <button type="button" onclick="displayPassword()" id="button" class="showPassword" aria-label="Show password">Show</button>
+            </div>
+            <span id="caution" class="caution" style="display: none;">Password must be at least 8 characters.</span>
+        </div>
+        <div class="input2">
+            <input id="confirmInput" type="password" placeholder="Confirm password..." autocomplete="new-password">
+            <button type="button" id="confirmButton" onclick="confirmPassword()" aria-label="Show confirm password">Show</button>
+        </div>
+        <div class="bottom">
+            <div class="agreement">
+                <input type="checkbox" id="agree">
+                <label for="agree">I agree to the <a href="#">Terms &amp; Conditions</a></label>
+            </div>
+            <button type="button" onclick="signup()" id="submitButton">Create Account</button>
+        </div>
+        <div class="signup">
+            <p>Already have an account?</p>
+            <span onclick="navigateToLogin()">Login</span>
+        </div>
+    </div>
+</main>
+<script src="auth.js"></script>
+</body>
+</html>

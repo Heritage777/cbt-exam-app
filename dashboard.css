@@ -347,5 +347,227 @@ body{
     transition: ease 0.5s;
 }
 
+@media (max-width: 900px) {
+    body {
+        height: auto;
+        min-height: 100vh;
+        overflow-x: hidden;
+    }
+
+    .guidelines {
+        position: relative;
+        height: auto;
+        min-height: 100vh;
+        padding: 28px 20px;
+        justify-content: center;
+        gap: 24px;
+    }
+
+    .land1,
+    .land2,
+    .land3 {
+        width: min(100%, 640px);
+        height: auto;
+        min-height: 0;
+        border-radius: 28px;
+        padding: 28px;
+        animation: floatUpDownMobile 6s ease-in-out infinite, glowPulse 3s ease-in-out infinite;
+    }
+
+    .land1 h1 {
+        font-size: clamp(24px, 5vw, 36px);
+        text-align: center;
+    }
+
+    .land1 ul,
+    .land2 ul {
+        padding-left: 22px;
+        line-height: 1.6;
+    }
+
+    .land1 ul li {
+        line-height: 1.6;
+        letter-spacing: 0.3px;
+    }
+
+    .land2 {
+        gap: 12px;
+    }
+
+    .land2up {
+        width: 100%;
+        height: auto;
+        gap: 8px;
+    }
+
+    .land2up h5 {
+        font-size: 18px;
+    }
+
+    .land2down {
+        width: 100%;
+        height: auto;
+        min-height: 32px;
+        gap: 10px;
+    }
+
+    .land2down input {
+        flex: 0 0 15px;
+    }
+
+    .land2down label {
+        line-height: 1.5;
+    }
+
+    .land3 {
+        align-items: stretch;
+        gap: 6px;
+    }
+
+    .land3 h4 {
+        font-size: 14px;
+        line-height: 1.5;
+        white-space: normal;
+    }
+
+    .land3 button,
+    .secondLogout {
+        width: 100%;
+        min-height: 46px;
+        height: auto;
+        margin: 8px 0 0;
+        border-radius: 8px;
+    }
+
+    .questionDiv {
+        width: 100%;
+        height: auto;
+        min-height: 55vh;
+        padding: clamp(20px, 5vw, 48px);
+    }
+
+    .questionToAnswer {
+        font-size: clamp(18px, 4vw, 22px);
+        line-height: 1.4;
+    }
+
+    .answerDiv {
+        display: flex;
+        align-items: flex-start;
+        gap: 8px;
+        margin: 8px 0;
+    }
+
+    .answerDiv label {
+        line-height: 1.5;
+    }
+
+    .nextButton {
+        width: auto;
+        min-width: 120px;
+        min-height: 48px;
+        height: auto;
+        margin: 0 20px 24px;
+        padding: 10px 18px;
+    }
+
+    .buttons {
+        height: auto;
+        min-height: 0;
+        padding: 0 20px 24px;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(44px, 1fr));
+        gap: 8px;
+    }
+
+    .numberButton {
+        width: 100%;
+        min-height: 44px;
+        height: auto;
+    }
+
+    .output {
+        position: fixed;
+        height: 100vh;
+        min-height: 100vh;
+        padding: 16px;
+    }
+
+    .output .previewBox {
+        width: 100%;
+        height: auto;
+        padding: 16px;
+        border-radius: 12px;
+    }
+
+    .printButton,
+    .logoutButton {
+        width: auto;
+        min-height: 44px;
+        height: auto;
+        margin: 8px 8px 8px 0;
+        padding: 10px 16px;
+    }
+
+    .secondLogout {
+        width: min(100% - 40px, 640px);
+        margin: 0 20px 20px;
+    }
+}
+
+@media (max-width: 520px) {
+    .guidelines {
+        padding: 20px 14px;
+        gap: 18px;
+    }
+
+    .land1,
+    .land2,
+    .land3 {
+        padding: 22px 18px;
+        border-width: 5px;
+    }
+
+    .land2up h5 {
+        font-size: 16px;
+    }
+
+    .land2 ul,
+    .land1 ul {
+        font-size: 13px;
+    }
+
+    .number {
+        font-size: 26px;
+        line-height: 1.5;
+    }
+
+    .timer {
+        font-size: 18px;
+    }
+
+    .outputHeader1 {
+        font-size: 18px;
+    }
+
+    .outputHeader2 {
+        font-size: 13px;
+        line-height: 1.7;
+    }
+}
+
+@keyframes floatUpDownMobile {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-8px);
+    }
+}
 
 
+.questionDiv,
+.nextButton,
+.buttons {
+    display: none;
+}
